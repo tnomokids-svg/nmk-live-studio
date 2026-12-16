@@ -1,1 +1,61 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>NMK LIVE AUTH</title>
+<style>
+body {
+  background: #0e1220;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 60px 20px;
+}
+.logo {
+  font-size: 42px;
+  color: #9475ff;
+  font-weight: bold;
+}
+button {
+  background: #7050df;
+  color: white;
+  border: 0;
+  border-radius: 15px;
+  padding: 18px 30px;
+  font-size: 17px;
+}
+p { color: #aab0c5; }
+</style>
+</head>
+<body>
+<div class="logo">NMK LIVE</div>
+<h2>TikTok Authorization</h2>
+<p id="status">Ожидание авторизации</p>
+<button id="open" hidden>
+Открыть NMK LIVE
+</button>
+<p>Developed by nomok1d</p>
+<script>
+const params = new URLSearchParams(location.search);
+const button = document.getElementById("open");
+const status = document.getElementById("status");
 
+if (params.has("state") &&
+    (params.has("code") || params.has("error"))) {
+  status.textContent = "Вернитесь в приложение для завершения входа";
+  button.hidden = false;
+  button.onclick = function () {
+    location.href =
+      "intent://tnomokids-svg.github.io/nmk-live-studio/callback" +
+      location.search +
+      "#Intent;scheme=https;package=com.nomok1d.live;end";
+  };
+} else {
+  status.textContent =
+    "Страница авторизации работает. Начните вход из приложения.";
+}
+</script>
+</body>
+</html>
