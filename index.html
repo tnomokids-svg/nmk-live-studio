@@ -1,204 +1,275 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090611">
-<title>NMK LIVE STUDIO — Official</title>
+<title>NMK LIVE STUDIO</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#090611;
- color:#fff;
- min-height:100vh;
-}
-body::before{
- content:"";
- position:fixed;
- inset:0;
- z-index:-1;
- background:
- radial-gradient(ellipse at 20% 20%,#431486,transparent 50%),
- radial-gradient(ellipse at 90% 80%,#251354,transparent 50%);
- animation:glow 8s infinite alternate;
-}
-@keyframes glow{
- from{opacity:.5}
- to{opacity:1}
+margin:0;
+font-family:Arial,sans-serif;
+color:white;
+background:#090611;
+background-image:radial-gradient(ellipse at 10% 20%,#391477,transparent 55%),radial-gradient(ellipse at 90% 80%,#281451,transparent 55%);
+background-attachment:fixed;
 }
 header{
- padding:22px;
- border-bottom:1px solid #ffffff15;
- display:flex;
- justify-content:space-between;
- align-items:center;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px;
+border-bottom:1px solid #ffffff20;
 }
 .brand{
- font-weight:900;
- letter-spacing:3px;
+font-weight:900;
+letter-spacing:3px;
 }
-.status{
- color:#b79aff;
- font-size:11px;
- letter-spacing:2px;
+button{
+background:#24133e;
+color:white;
+border:1px solid #8954df;
+border-radius:10px;
+padding:10px 14px;
+cursor:pointer;
+}
+button.active{
+background:#8044dc;
+box-shadow:0 0 20px #8044dc66;
 }
 .hero{
- text-align:center;
- padding:85px 20px 55px;
+text-align:center;
+padding:80px 20px 50px;
 }
 .logo{
- width:115px;
- height:115px;
- margin:auto;
- display:grid;
- place-items:center;
- border:1px solid #a87aff;
- border-radius:30px;
- background:linear-gradient(145deg,#412080,#10091e);
- box-shadow:0 0 55px #833bff55;
- font-size:30px;
- font-weight:900;
- transform:rotate(-5deg);
+width:120px;
+height:120px;
+margin:auto;
+display:grid;
+place-items:center;
+border:1px solid #a87aff;
+border-radius:30px;
+background:linear-gradient(145deg,#412080,#10091e);
+box-shadow:0 0 55px #833bff55;
+font-size:34px;
+font-weight:900;
+animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+0%,100%{transform:translateY(0) rotate(-5deg)}
+50%{transform:translateY(-12px) rotate(0deg)}
 }
 h1{
- font-size:clamp(38px,9vw,85px);
- letter-spacing:-2px;
- margin:35px 0 10px;
- background:linear-gradient(90deg,#fff,#aa75ff);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
-}
-.subtitle{
- color:#b8abc9;
- line-height:1.7;
- max-width:620px;
- margin:20px auto;
+font-size:clamp(38px,9vw,85px);
+margin:35px 0 15px;
+background:linear-gradient(90deg,#fff,#aa75ff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
 }
 .tag{
- display:inline-block;
- padding:10px 18px;
- border:1px solid #7541bc;
- border-radius:30px;
- color:#c9aaff;
- font-size:12px;
- letter-spacing:2px;
+display:inline-block;
+padding:12px 20px;
+border:1px solid #7541bc;
+border-radius:30px;
+color:#c9aaff;
+letter-spacing:2px;
+font-size:12px;
+}
+.status{
+color:#b480ff;
+letter-spacing:2px;
+font-size:12px;
+margin-top:22px;
+}
+.subtitle{
+color:#c1b4d2;
+line-height:1.8;
+max-width:620px;
+margin:25px auto;
 }
 .features{
- max-width:1000px;
- margin:auto;
- padding:25px;
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:16px;
+max-width:1000px;
+margin:auto;
+padding:25px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:18px;
 }
 .card{
- background:#ffffff08;
- border:1px solid #ffffff19;
- border-radius:22px;
- padding:25px;
- transition:.3s;
+background:linear-gradient(145deg,#ffffff09,#7541bc18);
+border:1px solid #ffffff20;
+border-radius:24px;
+padding:26px;
+transition:.3s;
 }
 .card:hover{
- transform:translateY(-5px);
- border-color:#a46aff;
+transform:translateY(-5px);
+border-color:#a46aff;
+box-shadow:0 0 30px #7541bc33;
 }
 .card span{
- color:#b480ff;
- font-size:12px;
- letter-spacing:2px;
+color:#b480ff;
+font-size:12px;
+letter-spacing:2px;
 }
-.card h2{font-size:21px}
+.card h2{font-size:22px}
 .card p{
- color:#b8abc9;
- line-height:1.6;
+color:#b8abc9;
+line-height:1.7;
 }
 footer{
- text-align:center;
- padding:40px 20px;
- color:#92859f;
- font-size:13px;
- border-top:1px solid #ffffff15;
- margin-top:50px;
-}
-footer a{
- display:inline-block;
- color:#c4a0ff;
- margin:10px;
- text-decoration:none;
+text-align:center;
+padding:40px 20px;
+color:#a397b3;
+font-size:13px;
+border-top:1px solid #ffffff20;
+margin-top:40px;
 }
 @media(prefers-reduced-motion:reduce){
- body::before{animation:none}
- .card{transition:none}
+.logo{animation:none}
+.card{transition:none}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="brand">NMK STUDIO</div>
- <div class="status">DEVELOPMENT</div>
+<div class="brand">NMK STUDIO</div>
+<div>
+<button id="ru" onclick="setLang('ru')">RU</button>
+<button id="en" onclick="setLang('en')">EN</button>
+</div>
 </header>
 
 <section class="hero">
- <div class="logo">NMK</div>
- <h1>LIVE STUDIO</h1>
- <div class="tag">NEXUS ULTRA • V3.0</div>
- <p class="subtitle">
- A next-generation Android toolkit for livestream creators.
- Interactive entertainment, customizable alerts and creator tools
- in one application.
- </p>
+<div class="logo">NMK</div>
+<h1>LIVE STUDIO</h1>
+<div class="tag">NEXUS ULTRA • V3.0</div>
+
+<div class="status"
+data-ru="В РАЗРАБОТКЕ"
+data-en="IN DEVELOPMENT">
+</div>
+
+<p class="subtitle"
+data-ru="Инструменты нового поколения для авторов прямых эфиров. Интерактивные развлечения, голосовые уведомления и управление трансляциями в одном приложении."
+data-en="A next-generation Android toolkit for livestream creators. Interactive entertainment, customizable alerts and creator tools in one application.">
+</p>
 </section>
 
 <section class="features">
- <article class="card">
-  <span>01 / INTERACTIVE</span>
-  <h2>Live Roulette</h2>
-  <p>Customizable interactive wheels for livestream entertainment.</p>
- </article>
 
- <article class="card">
-  <span>02 / AUDIO</span>
-  <h2>Voice Alerts</h2>
-  <p>Custom sounds and voice notification tools.</p>
- </article>
+<article class="card">
+<span data-ru="01 / ИНТЕРАКТИВ"
+data-en="01 / INTERACTIVE"></span>
 
- <article class="card">
-  <span>03 / VISUALS</span>
-  <h2>Live Overlays</h2>
-  <p>Visual elements designed for livestream creators.</p>
- </article>
+<h2 data-ru="Рулетка"
+data-en="Live Roulette"></h2>
 
- <article class="card">
-  <span>04 / ANALYTICS</span>
-  <h2>Creator Statistics</h2>
-  <p>TikTok profile integration is currently under development.</p>
- </article>
+<p data-ru="Настраиваемая интерактивная рулетка для развлечения зрителей прямого эфира."
+data-en="Customizable interactive wheels for livestream entertainment."></p>
+</article>
 
- <article class="card">
-  <span>05 / ACCOUNT</span>
-  <h2>Secure Login</h2>
-  <p>Official TikTok authorization is planned and undergoing configuration.</p>
- </article>
+<article class="card">
+<span data-ru="02 / АУДИО"
+data-en="02 / AUDIO"></span>
 
- <article class="card">
-  <span>06 / CUSTOMIZATION</span>
-  <h2>Studio Design</h2>
-  <p>A personalized interface for managing creator tools.</p>
- </article>
+<h2 data-ru="Голосовые уведомления"
+data-en="Voice Alerts"></h2>
+
+<p data-ru="Настраиваемые звуки и голосовые оповещения."
+data-en="Custom sounds and voice notification tools."></p>
+</article>
+
+<article class="card">
+<span data-ru="03 / ВИЗУАЛ"
+data-en="03 / VISUALS"></span>
+
+<h2 data-ru="Оформление эфира"
+data-en="Live Overlays"></h2>
+
+<p data-ru="Современные визуальные элементы для оформления прямых трансляций."
+data-en="Modern visual elements for livestream creators."></p>
+</article>
+
+<article class="card">
+<span data-ru="04 / АНАЛИТИКА"
+data-en="04 / ANALYTICS"></span>
+
+<h2 data-ru="Статистика аккаунта"
+data-en="Creator Statistics"></h2>
+
+<p data-ru="Интеграция статистики профиля TikTok находится в разработке."
+data-en="TikTok profile statistics integration is under development."></p>
+</article>
+
+<article class="card">
+<span data-ru="05 / АККАУНТ"
+data-en="05 / ACCOUNT"></span>
+
+<h2 data-ru="Авторизация TikTok"
+data-en="TikTok Login"></h2>
+
+<p data-ru="Официальная авторизация через TikTok находится на этапе настройки."
+data-en="Official TikTok authorization is currently being configured."></p>
+</article>
+
+<article class="card">
+<span data-ru="06 / ДИЗАЙН"
+data-en="06 / DESIGN"></span>
+
+<h2 data-ru="Персонализация"
+data-en="Customization"></h2>
+
+<p data-ru="Индивидуальный интерфейс и настройки инструментов автора."
+data-en="Personalized interface and creator tools."></p>
+</article>
+
 </section>
 
 <footer>
- <h3>NMK LIVE STUDIO</h3>
- <p>Independent creator application.</p>
- <p>Not affiliated with or endorsed by TikTok.</p>
- <p>Developed by nomok1d</p>
- <p>© 2026 NMK LIVE STUDIO</p>
+<h3>NMK LIVE STUDIO</h3>
+
+<p data-ru="Независимое приложение для авторов контента."
+data-en="Independent creator application."></p>
+
+<p data-ru="Не является официальным продуктом TikTok."
+data-en="Not affiliated with or endorsed by TikTok."></p>
+
+<p data-ru="Юридические документы готовятся к публикации."
+data-en="Legal documents are being prepared for publication."></p>
+
+<p>Developed by nomok1d</p>
+<p>© 2026 NMK LIVE STUDIO</p>
 </footer>
+
+<script>
+function setLang(lang){
+if(lang!=='en')lang='ru';
+
+document.documentElement.lang=lang;
+
+document.querySelectorAll('[data-ru]').forEach(el=>{
+el.textContent=el.getAttribute('data-'+lang);
+});
+
+document.getElementById('ru').classList.toggle('active',lang==='ru');
+document.getElementById('en').classList.toggle('active',lang==='en');
+
+try{
+localStorage.setItem('nmk-language',lang);
+}catch(e){}
+}
+
+let language='ru';
+
+try{
+language=localStorage.getItem('nmk-language')||'ru';
+}catch(e){}
+
+setLang(language);
+</script>
 
 </body>
 </html>
